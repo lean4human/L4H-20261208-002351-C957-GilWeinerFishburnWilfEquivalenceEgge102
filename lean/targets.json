@@ -24,6 +24,30 @@
           "value": "该猜想刻画 Fishburn 置换中长度为四的经典模式的一个 Wilf 等价类，断言三个模式规避类在每个长度的计数都相同。"
         }
       },
+      "review": {
+        "boundary_cases": "Lean verifies that the unique empty permutation belongs to each avoider class at n = 0. Below length four the occurrence predicate cannot hold.",
+        "correspondence": {
+          "conclusion": "The cardinality for 2413 equals that for 2431, and the cardinality for 2431 equals that for 3241.",
+          "correspondence": "Adding one to the Fin n position and value indices identifies Equiv.Perm (Fin n) with the permutations of [n] and preserves position adjacency, value differences, and order. Finset.univ.filter counts precisely the permutations satisfying each single-pattern predicate.",
+          "definitions": "Egge §1 pp. 1 and 3 defines Fishburn permutations by the bivincular pattern (231, {1}, {1}) and classical containment by relative order. In Lean the first condition is IsFishburn and the second is the strictly increasing position map in Occurs.",
+          "hypotheses": "The length n is a nonnegative integer. For each pattern separately, a counted permutation satisfies IsFishburn and the negation of Occurs for that pattern.",
+          "reviewer": "site-review-mG_sIQdSJ7GNcLFdNKpWT2jABLj5zT20-FYXbRc0k1o",
+          "scope": "The conjunction covers both equalities in the complete original chain at every length. The paper labels the statement a conjecture and reports checks through n = 15.",
+          "source_statement": "Gil and Weiner, arXiv:1812.01682v1 §3 p. 6, give the three-class Wilf equivalence. Egge, arXiv:2208.01484v1 §10 p. 36, Conjecture 10.2, explicitly quantifies over all n ≥ 0."
+        },
+        "dependencies": "The frozen Lean file imports Mathlib. Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 elaborates wishpool_target_prop as Prop.",
+        "domains": "n ranges over ℕ. Each candidate is an Equiv.Perm (Fin n). Each pattern is a length-four permutation specified by its ranks, and every classical occurrence selects four increasing positions.",
+        "evidence": {
+          "audit_sha256": "3b3a7275e06e8d406da80dad4ce9adf63bdf3ae8993afd1dee06d241d9ff7cc0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f3e7794f25b2357f45103fc86b361f2e9a43874d5f4e2878afa7e3852fb7bbf2"
+        },
+        "nonvacuity": "The identity permutation satisfies the Fishburn condition at every length and avoids each pattern, since all three patterns have a descent.",
+        "preparer": "site-publication-e4a9f0914dfec277e52e567a3db591ccede52644",
+        "reviewer": "site-review-mG_sIQdSJ7GNcLFdNKpWT2jABLj5zT20-FYXbRc0k1o",
+        "source_sha256": "7a4a6378ac37f0b7a7455a98e2cffdc88cc0d06ab2c91596dd502c7d5c2bb34e",
+        "target_digest": "db69c1eb8a6f6f7d277dffb57d4a3803e76177e2c8d5ab7954d8cc505fe7d0a9"
+      },
       "source": {
         "authors": [
           "Juan B. Gil",
@@ -35,7 +59,7 @@
         "revision": "e4a9f0914dfec277e52e567a3db591ccede52644",
         "sha256": "7a4a6378ac37f0b7a7455a98e2cffdc88cc0d06ab2c91596dd502c7d5c2bb34e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "db69c1eb8a6f6f7d277dffb57d4a3803e76177e2c8d5ab7954d8cc505fe7d0a9"
     }
   }

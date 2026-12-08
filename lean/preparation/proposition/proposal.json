@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "It is a Fishburn permutation if there are no indices $1\\le i<i+1<k\\le n$ with $\\pi_i=\\pi_k+1<\\pi_{i+1}$.",
+      "id": "fishburn-condition",
+      "lean_fragment": "∀ i j k : Fin n, i.val + 1 = j.val → j < k →\n    ¬ ((π i).val = (π k).val + 1 ∧ π i < π j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It avoids a classical pattern $\\sigma$ if no subsequence has the same relative order as $\\sigma$. Write $F_n(\\sigma)$ for the set of length-$n$ Fishburn permutations avoiding $\\sigma$.",
+      "id": "classical-avoidance",
+      "lean_fragment": "∃ positions : Fin 4 → Fin n, StrictMono positions ∧\n    ∀ i j : Fin 4, π (positions i) < π (positions j) ↔ pattern i < pattern j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 0$, Gil and Weiner conjecture that\n\n$$|F_n(2413)|=|F_n(2431)|=|F_n(3241)|.$$",
+      "id": "length-and-cardinalities",
+      "lean_fragment": "∀ n : ℕ,\n    (EggeFishburn102.avoiders n ![2, 4, 1, 3]).card =\n      (EggeFishburn102.avoiders n ![2, 4, 3, 1]).card ∧\n    (EggeFishburn102.avoiders n ![2, 4, 3, 1]).card =\n      (EggeFishburn102.avoiders n ![3, 2, 4, 1]).card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e4a9f0914dfec277e52e567a3db591ccede52644",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the complete three-class Wilf-equivalence conjecture, including the empty permutation.",
+      "credit": "Juan B. Gil and Michael D. Weiner proposed the conjecture. Eric S. Egge stated the nonnegative length range explicitly in Conjecture 10.2.",
+      "motivation": "Compare the counts of length-four pattern avoiders under the Fishburn restriction.",
+      "statement": "Write a permutation of $[n]=\\{1,\\ldots,n\\}$ in one-line notation as $\\pi_1\\cdots\\pi_n$. It is a Fishburn permutation if there are no indices $1\\le i<i+1<k\\le n$ with $\\pi_i=\\pi_k+1<\\pi_{i+1}$. It avoids a classical pattern $\\sigma$ if no subsequence has the same relative order as $\\sigma$. Write $F_n(\\sigma)$ for the set of length-$n$ Fishburn permutations avoiding $\\sigma$.\n\nFor every integer $n\\ge 0$, Gil and Weiner conjecture that\n\n$$|F_n(2413)|=|F_n(2431)|=|F_n(3241)|.$$",
+      "title": "Gil–Weiner’s Fishburn Wilf-equivalence conjecture for 2413, 2431, and 3241 (Egge, Conjecture 10.2)"
+    },
+    "zh": {
+      "contribution": "目标形式化完整的三类 Wilf 等价猜想，覆盖所有非负长度及空置换。",
+      "credit": "Juan B. Gil 与 Michael D. Weiner 提出猜想，Eric S. Egge 在猜想 10.2 中明确长度取遍非负整数。",
+      "motivation": "比较 Fishburn 置换中三个长度为四的经典模式的规避计数。",
+      "statement": "用单行记法 $\\pi_1\\cdots\\pi_n$ 表示 $[n]=\\{1,\\ldots,n\\}$ 的置换。若不存在满足 $1\\le i<i+1<k\\le n$ 及 $\\pi_i=\\pi_k+1<\\pi_{i+1}$ 的下标，则称该置换为 Fishburn 置换。若没有任何子序列与经典模式 $\\sigma$ 的相对大小次序相同，则称该置换避开 $\\sigma$。记 $F_n(\\sigma)$ 为长度为 $n$ 且避开 $\\sigma$ 的 Fishburn 置换集合。\n\nGil 和 Weiner 猜想，对每个整数 $n\\ge 0$，\n\n$$|F_n(2413)|=|F_n(2431)|=|F_n(3241)|.$$",
+      "title": "Gil–Weiner 的 Fishburn 置换 Wilf 等价猜想：2413、2431 与 3241（Egge 猜想 10.2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-002351-C957-GilWeinerFishburnWilfEquivalenceEgge102",
+  "review_scope": {
+    "boundary_cases": "Lean verifies that the unique empty permutation belongs to each avoider class at n = 0. Below length four the occurrence predicate cannot hold.",
+    "correspondence": {
+      "conclusion": "The cardinality for 2413 equals that for 2431, and the cardinality for 2431 equals that for 3241.",
+      "correspondence": "Adding one to the Fin n position and value indices identifies Equiv.Perm (Fin n) with the permutations of [n] and preserves position adjacency, value differences, and order. Finset.univ.filter counts precisely the permutations satisfying each single-pattern predicate.",
+      "definitions": "Egge §1 pp. 1 and 3 defines Fishburn permutations by the bivincular pattern (231, {1}, {1}) and classical containment by relative order. In Lean the first condition is IsFishburn and the second is the strictly increasing position map in Occurs.",
+      "hypotheses": "The length n is a nonnegative integer. For each pattern separately, a counted permutation satisfies IsFishburn and the negation of Occurs for that pattern.",
+      "reviewer": "site-review-mG_sIQdSJ7GNcLFdNKpWT2jABLj5zT20-FYXbRc0k1o",
+      "scope": "The conjunction covers both equalities in the complete original chain at every length. The paper labels the statement a conjecture and reports checks through n = 15.",
+      "source_statement": "Gil and Weiner, arXiv:1812.01682v1 §3 p. 6, give the three-class Wilf equivalence. Egge, arXiv:2208.01484v1 §10 p. 36, Conjecture 10.2, explicitly quantifies over all n ≥ 0."
+    },
+    "dependencies": "The frozen Lean file imports Mathlib. Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 elaborates wishpool_target_prop as Prop.",
+    "domains": "n ranges over ℕ. Each candidate is an Equiv.Perm (Fin n). Each pattern is a length-four permutation specified by its ranks, and every classical occurrence selects four increasing positions.",
+    "nonvacuity": "The identity permutation satisfies the Fishburn condition at every length and avoids each pattern, since all three patterns have a descent.",
+    "preparer": "site-publication-e4a9f0914dfec277e52e567a3db591ccede52644",
+    "reviewer": "site-review-mG_sIQdSJ7GNcLFdNKpWT2jABLj5zT20-FYXbRc0k1o",
+    "source_sha256": "7a4a6378ac37f0b7a7455a98e2cffdc88cc0d06ab2c91596dd502c7d5c2bb34e",
+    "target_digest": "db69c1eb8a6f6f7d277dffb57d4a3803e76177e2c8d5ab7954d8cc505fe7d0a9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Juan B. Gil",
+      "Michael D. Weiner"
+    ],
+    "locator": "Gil and Weiner, arXiv:1812.01682v1, Section 3, p. 6, first unnumbered conjecture after Table 3. Egge, arXiv:2208.01484v1, Section 10, Conjecture 10.2, p. 36, explicitly gives the range n ≥ 0.",
+    "path": "README.md",
+    "prior_credit": "Juan B. Gil and Michael D. Weiner proposed the Wilf equivalence. Eric S. Egge restated it in Conjecture 10.2 and reported verification for n ≤ 15.",
+    "revision": "e4a9f0914dfec277e52e567a3db591ccede52644",
+    "sha256": "7a4a6378ac37f0b7a7455a98e2cffdc88cc0d06ab2c91596dd502c7d5c2bb34e"
+  },
+  "source_digest": "7a4a6378ac37f0b7a7455a98e2cffdc88cc0d06ab2c91596dd502c7d5c2bb34e",
+  "sources": {
+    "README.md": {
+      "sha256": "7a4a6378ac37f0b7a7455a98e2cffdc88cc0d06ab2c91596dd502c7d5c2bb34e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Fishburn permutations avoid the bivincular pattern (231, {1}, {1}).\n    The equality of value differences is unchanged by zero-based indexing. -/\ndef EggeFishburn102.IsFishburn {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ∀ i j k : Fin n, i.val + 1 = j.val → j < k →\n    ¬ ((π i).val = (π k).val + 1 ∧ π i < π j)\n\n/-- Classical pattern containment via increasing positions and relative order. -/\ndef EggeFishburn102.Occurs {n : ℕ} (pattern : Fin 4 → ℕ) (π : Equiv.Perm (Fin n)) : Prop :=\n  ∃ positions : Fin 4 → Fin n, StrictMono positions ∧\n    ∀ i j : Fin 4, π (positions i) < π (positions j) ↔ pattern i < pattern j\n\n/-- The length-n Fishburn permutations avoiding the given classical pattern. -/\nnoncomputable def EggeFishburn102.avoiders (n : ℕ) (pattern : Fin 4 → ℕ) :\n    Finset (Equiv.Perm (Fin n)) := by\n  classical\n  exact Finset.univ.filter (fun π => EggeFishburn102.IsFishburn π ∧ ¬ EggeFishburn102.Occurs pattern π)\n\n/-- Gil and Weiner's conjecture as stated in Egge, arXiv:2208.01484v1,\n    Conjecture 10.2. The natural-number parameter includes zero. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (EggeFishburn102.avoiders n ![2, 4, 1, 3]).card =\n      (EggeFishburn102.avoiders n ![2, 4, 3, 1]).card ∧\n    (EggeFishburn102.avoiders n ![2, 4, 3, 1]).card =\n      (EggeFishburn102.avoiders n ![3, 2, 4, 1]).card\n",
+    "state": "preparing",
+    "target_digest": "db69c1eb8a6f6f7d277dffb57d4a3803e76177e2c8d5ab7954d8cc505fe7d0a9"
+  },
+  "target_id": "proposition"
+}
