@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-002351-C957-GilWeinerFishburnWilfEquivalenceEgge102",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Write a permutation of $[n]=\\{1,\\ldots,n\\}$ in one-line notation as $\\pi_1\\cdots\\pi_n$. It is a Fishburn permutation if there are no indices $1\\le i<i+1<k\\le n$ with $\\pi_i=\\pi_k+1<\\pi_{i+1}$. It avoids a classical pattern $\\sigma$ if no subsequence has the same relative order as $\\sigma$. Write $F_n(\\sigma)$ for the set of length-$n$ Fishburn permutations avoiding $\\sigma$.\n\nFor every integer $n\\ge 0$, Gil and Weiner conjecture that\n\n$$|F_n(2413)|=|F_n(2431)|=|F_n(3241)|.$$",
+          "title": "Gil–Weiner’s Fishburn Wilf-equivalence conjecture for 2413, 2431, and 3241 (Egge, Conjecture 10.2)",
+          "value": "The conjecture identifies a Wilf-equivalence class among classical patterns of length four under the Fishburn restriction. It asserts that the three avoidance classes have the same enumeration at every length."
+        },
+        "zh": {
+          "statement": "用单行记法 $\\pi_1\\cdots\\pi_n$ 表示 $[n]=\\{1,\\ldots,n\\}$ 的置换。若不存在满足 $1\\le i<i+1<k\\le n$ 及 $\\pi_i=\\pi_k+1<\\pi_{i+1}$ 的下标，则称该置换为 Fishburn 置换。若没有任何子序列与经典模式 $\\sigma$ 的相对大小次序相同，则称该置换避开 $\\sigma$。记 $F_n(\\sigma)$ 为长度为 $n$ 且避开 $\\sigma$ 的 Fishburn 置换集合。\n\nGil 和 Weiner 猜想，对每个整数 $n\\ge 0$，\n\n$$|F_n(2413)|=|F_n(2431)|=|F_n(3241)|.$$",
+          "title": "Gil–Weiner 的 Fishburn 置换 Wilf 等价猜想：2413、2431 与 3241（Egge 猜想 10.2）",
+          "value": "该猜想刻画 Fishburn 置换中长度为四的经典模式的一个 Wilf 等价类，断言三个模式规避类在每个长度的计数都相同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Juan B. Gil",
+          "Michael D. Weiner"
+        ],
+        "locator": "Gil and Weiner, arXiv:1812.01682v1, Section 3, p. 6, first unnumbered conjecture after Table 3. Egge, arXiv:2208.01484v1, Section 10, Conjecture 10.2, p. 36, explicitly gives the range n ≥ 0.",
+        "path": "README.md",
+        "prior_credit": "Juan B. Gil and Michael D. Weiner proposed the Wilf equivalence. Eric S. Egge restated it in Conjecture 10.2 and reported verification for n ≤ 15.",
+        "revision": "e4a9f0914dfec277e52e567a3db591ccede52644",
+        "sha256": "7a4a6378ac37f0b7a7455a98e2cffdc88cc0d06ab2c91596dd502c7d5c2bb34e"
+      },
+      "state": "preparing",
+      "target_digest": "db69c1eb8a6f6f7d277dffb57d4a3803e76177e2c8d5ab7954d8cc505fe7d0a9"
+    }
+  }
 }
